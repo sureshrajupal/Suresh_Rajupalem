@@ -3,126 +3,334 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Preview and change the profile image on this page.">
-  <meta name="theme-color" content="#f5f4ef">
-  <title>Image Upload &amp; Change</title>
+  <meta name="description" content="Suresh Rajupalem — HR and digital marketing professional focused on people, brand, and sustainable business growth.">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Suresh Rajupalem | HR &amp; Digital Marketing</title>
   <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b28;
+      --muted: #61716c;
+      --green: #176b58;
+      --green-dark: #105343;
+      --mint: #e6f2ec;
+      --paper: #f6f7f4;
+      --white: #fff;
+      --line: #e2e8e2;
+      --accent: #d3a75d;
+      --shadow: 0 24px 70px rgba(24, 55, 45, .09);
+    }
+
     * { box-sizing: border-box; }
-
+    html { scroll-behavior: smooth; }
     body {
-      min-height: 100vh;
       margin: 0;
-      padding: 24px;
-      display: grid;
-      place-items: center;
-      background: #f5f4ef;
-      color: #243e30;
-      font-family: Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-
-    .container {
-      width: min(100%, 520px);
-      padding: 30px;
-      text-align: center;
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
     }
+    .shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .site-header { padding: 22px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: var(--green); color: white; font-size: .88rem; letter-spacing: .02em; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: .92rem; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta { padding: 10px 16px; border: 1px solid #c8d8cf; border-radius: 999px; color: var(--green-dark) !important; font-weight: 650; }
 
-    h1 { color: #345b47; font-size: clamp(1.6rem, 5vw, 2rem); }
-    p { margin: 10px 0 0; color: #666; line-height: 1.5; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(290px, .8fr); gap: 60px; align-items: center; padding: 76px 0 88px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: .78rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { width: 22px; height: 2px; background: var(--accent); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 700px; margin: 17px 0 20px; font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -.065em; }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: clamp(1.02rem, 1.7vw, 1.16rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border: 1px solid transparent; border-radius: 8px; background: var(--green); color: #fff; font-size: .94rem; font-weight: 700; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+    .button:hover { transform: translateY(-2px); background: var(--green-dark); }
+    .button.secondary { border-color: var(--line); background: transparent; color: var(--ink); }
+    .button.secondary:hover { border-color: #b7c9bd; background: var(--white); }
+    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 24px; color: var(--muted); font-size: .86rem; }
+    .hero-note span { color: var(--green); font-weight: 800; }
 
-    .image-card {
-      width: min(340px, 100%);
-      height: 400px;
-      margin: 24px auto;
-      overflow: hidden;
-      position: relative;
-      background: #345b47;
-      box-shadow: 15px 15px 0 #e6e5dc;
+    .portrait-wrap { position: relative; width: min(100%, 370px); justify-self: center; }
+    .portrait-backdrop { position: absolute; inset: 20px -18px -18px 20px; border: 1px solid #c9ded1; border-radius: 20px; }
+    .portrait-card { position: relative; overflow: hidden; aspect-ratio: 4 / 4.7; border-radius: 18px; background: linear-gradient(145deg, #dcebe1, #a9c8b7); box-shadow: var(--shadow); }
+    .portrait-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .portrait-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(23, 107, 88, .8); font-size: 5rem; font-weight: 750; letter-spacing: -.08em; }
+    .portrait-card img:not([src]), .portrait-card img[src=""] { display: none; }
+    .photo-control { position: absolute; right: 14px; bottom: 14px; z-index: 1; }
+    .photo-control label { display: inline-flex; min-height: 40px; align-items: center; padding: 9px 13px; border: 1px solid rgba(255,255,255,.55); border-radius: 7px; background: rgba(23,43,40,.82); color: white; cursor: pointer; font-size: .8rem; font-weight: 650; backdrop-filter: blur(8px); }
+    .photo-control label:hover { background: var(--green-dark); }
+    .photo-control input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    #photo-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+
+    .trust-strip { border-block: 1px solid var(--line); background: rgba(255,255,255,.55); }
+    .trust-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; padding: 22px 0; }
+    .trust-label { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .trust-item { color: #42564f; font-size: .92rem; font-weight: 650; }
+    section.content-section { padding: 90px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 36px; }
+    .section-heading h2 { margin: 12px 0 12px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.05em; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: start; }
+    .about-aside { padding: 28px; border: 1px solid #dce9df; border-radius: 14px; background: var(--mint); }
+    .about-aside h3 { margin-bottom: 12px; font-size: 1.14rem; }
+    .about-aside p { margin-bottom: 0; color: #48635a; }
+    .about-copy p { color: var(--muted); }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .pill { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: white; color: #42564f; font-size: .82rem; font-weight: 600; }
+
+    .expertise { background: #edf2ed; }
+    .expertise-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .expertise-card { padding: 30px; border: 1px solid rgba(204, 219, 207, .8); border-radius: 14px; background: var(--white); box-shadow: 0 10px 35px rgba(24,55,45,.035); }
+    .card-icon { display: grid; width: 46px; height: 46px; place-items: center; margin-bottom: 20px; border-radius: 12px; background: var(--mint); color: var(--green); font-size: 1.18rem; font-weight: 800; }
+    .expertise-card h3 { margin-bottom: 9px; font-size: 1.28rem; letter-spacing: -.025em; }
+    .expertise-card > p { min-height: 52px; margin-bottom: 18px; color: var(--muted); font-size: .94rem; }
+    .expertise-card ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .expertise-card li { display: flex; gap: 10px; color: #41564f; font-size: .9rem; }
+    .expertise-card li::before { color: var(--green); content: "✓"; font-weight: 800; }
+
+    .approach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: steps; }
+    .approach-card { padding: 25px 22px; border-top: 2px solid #b8d2c2; counter-increment: steps; }
+    .approach-card::before { display: block; margin-bottom: 22px; color: var(--green); content: "0" counter(steps); font-size: .84rem; font-weight: 800; letter-spacing: .1em; }
+    .approach-card h3 { margin-bottom: 9px; font-size: 1.12rem; }
+    .approach-card p { margin-bottom: 0; color: var(--muted); font-size: .92rem; }
+
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: clamp(28px, 6vw, 54px); border-radius: 18px; background: var(--ink); color: white; }
+    .contact-panel .eyebrow { color: #a9d2bb; }
+    .contact-panel h2 { max-width: 620px; margin: 14px 0 10px; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.1; letter-spacing: -.05em; }
+    .contact-panel p { max-width: 620px; margin-bottom: 0; color: #c3d0ca; }
+    .contact-panel .button { flex: 0 0 auto; border-color: rgba(255,255,255,.3); background: white; color: var(--ink); }
+    .contact-panel .button:hover { background: #eaf3ed; }
+    .contact-note { margin-top: 12px !important; font-size: .8rem; }
+    footer { padding: 28px 0 34px; color: var(--muted); font-size: .83rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 36px, 600px); }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 48px; padding: 54px 0 70px; }
+      .hero-copy { max-width: 590px; }
+      .portrait-wrap { width: min(78%, 330px); }
+      .trust-inner { justify-content: center; text-align: center; }
+      .trust-label { flex-basis: 100%; }
+      section.content-section { padding: 68px 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 26px; }
+      .approach-grid { grid-template-columns: 1fr; gap: 10px; }
+      .approach-card { padding: 20px 4px; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
     }
-
-    .image-card img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 30px, 460px); }
+      .site-header { padding: 16px 0; }
+      .brand { font-size: .93rem; }
+      .nav-cta { padding: 8px 11px; font-size: .82rem; }
+      .hero { padding-top: 40px; }
+      h1 { font-size: clamp(2.6rem, 13vw, 3.8rem); }
+      .expertise-grid { grid-template-columns: 1fr; }
+      .expertise-card { padding: 25px; }
+      .expertise-card > p { min-height: 0; }
+      .footer-inner { flex-direction: column; }
     }
-
-    .upload-btn {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 14px 24px;
-      border-radius: 6px;
-      background: #345b47;
-      color: #fff;
-      cursor: pointer;
-      transition: background-color .2s ease;
-    }
-
-    .upload-btn:hover, .upload-btn:focus-within { background: #243e30; }
-
-    .upload-btn:focus-within { outline: 3px solid #243e30; outline-offset: 3px; }
-
-    input[type="file"] {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    #status { min-height: 1.5em; margin-top: 16px; }
-    #status.error { color: #a32626; }
-
-    @media (max-width: 420px) {
-      .container { padding: 20px 10px; }
-      .image-card { height: min(400px, 110vw); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <h1>Image Upload &amp; Change</h1>
-    <p>Choose an image from your device to preview it here.</p>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Suresh Rajupalem, home">
+        <span class="brand-mark" aria-hidden="true">SR</span>
+        <span>Suresh Rajupalem</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#approach">Approach</a>
+        <a class="nav-cta" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
 
-    <div class="image-card">
-      <img id="preview" src="assets/profile.jpg" alt="Current profile image">
+  <main>
+    <section class="hero shell" id="home" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">People · Brand · Growth</span>
+        <h1 id="hero-title">Building stronger teams and <span>smarter brands.</span></h1>
+        <p class="hero-copy">I’m Suresh Rajupalem, an HR and digital marketing professional bringing people-focused thinking and audience-first marketing together to support meaningful, sustainable business growth.</p>
+        <div class="hero-actions">
+          <a class="button" href="#expertise">Explore my expertise <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-note"><span aria-hidden="true">✦</span> Thoughtful people practices. Clear, measurable marketing.</p>
+      </div>
+      <div class="portrait-wrap">
+        <div class="portrait-backdrop" aria-hidden="true"></div>
+        <div class="portrait-card">
+          <span class="portrait-placeholder" aria-hidden="true">SR</span>
+          <img id="profile-photo" src="assets/profile.jpg" alt="Portrait of Suresh Rajupalem" onerror="this.hidden = true">
+          <div class="photo-control">
+            <label for="photo-upload">Update photo
+              <input id="photo-upload" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-describedby="photo-status">
+            </label>
+          </div>
+        </div>
+        <span id="photo-status" role="status" aria-live="polite">Use Update photo to preview a profile image on this device.</span>
+      </div>
+    </section>
+
+    <div class="trust-strip" aria-label="Professional focus areas">
+      <div class="trust-inner shell">
+        <span class="trust-label">Connecting business priorities with</span>
+        <span class="trust-item">People &amp; Culture</span>
+        <span class="trust-item">Talent Experience</span>
+        <span class="trust-item">Digital Strategy</span>
+        <span class="trust-item">Brand Growth</span>
+      </div>
     </div>
 
-    <label class="upload-btn" for="imageUpload">
-      <span aria-hidden="true">📁 </span>Choose New Image
-      <input type="file" id="imageUpload" accept="image/*" aria-describedby="status">
-    </label>
-    <p id="status" role="status" aria-live="polite">Select an image to preview it.</p>
+    <section class="content-section shell" id="about" aria-labelledby="about-title">
+      <div class="section-heading">
+        <span class="eyebrow">A people-first perspective</span>
+        <h2 id="about-title">Where people strategy meets digital impact.</h2>
+      </div>
+      <div class="about-grid">
+        <aside class="about-aside">
+          <h3>A versatile, cross-functional outlook</h3>
+          <p>HR builds the employee experience. Digital marketing shapes the customer experience. Both work best when they start with understanding people.</p>
+        </aside>
+        <div class="about-copy">
+          <p>My professional focus spans human resources and digital marketing—two disciplines that help organizations attract the right people, communicate with clarity, and build lasting relationships.</p>
+          <p>I bring a thoughtful, organized approach to talent and people operations, alongside a curious, audience-led mindset for digital campaigns and brand communication. I value collaboration, continuous learning, and work that connects activity to business goals.</p>
+          <div class="pill-list" aria-label="Core strengths">
+            <span class="pill">People-centered</span>
+            <span class="pill">Strategic thinker</span>
+            <span class="pill">Clear communicator</span>
+            <span class="pill">Collaborative</span>
+            <span class="pill">Adaptable</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section expertise" id="expertise" aria-labelledby="expertise-title">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="eyebrow">Areas of expertise</span>
+          <h2 id="expertise-title">Two disciplines. One connected perspective.</h2>
+          <p>A practical foundation across the employee lifecycle and the digital customer journey.</p>
+        </div>
+        <div class="expertise-grid">
+          <article class="expertise-card">
+            <div class="card-icon" aria-hidden="true">HR</div>
+            <h3>Human Resources</h3>
+            <p>Creating considerate, consistent people experiences that help teams and organizations thrive.</p>
+            <ul>
+              <li>Recruitment coordination and candidate experience</li>
+              <li>Onboarding and employee lifecycle support</li>
+              <li>Employee engagement and workplace communication</li>
+              <li>HR operations, documentation, and process improvement</li>
+              <li>Learning, development, and people-focused culture</li>
+            </ul>
+          </article>
+          <article class="expertise-card">
+            <div class="card-icon" aria-hidden="true">DM</div>
+            <h3>Digital Marketing</h3>
+            <p>Connecting audience insight, relevant content, and channel strategy to strengthen brand presence.</p>
+            <ul>
+              <li>Digital campaign planning and coordination</li>
+              <li>Content strategy and brand communication</li>
+              <li>Social media planning and community engagement</li>
+              <li>Search visibility and website content fundamentals</li>
+              <li>Performance tracking and insight-led optimization</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section shell" id="approach" aria-labelledby="approach-title">
+      <div class="section-heading">
+        <span class="eyebrow">How I work</span>
+        <h2 id="approach-title">A considered approach, from insight to action.</h2>
+      </div>
+      <div class="approach-grid">
+        <article class="approach-card">
+          <h3>Understand people</h3>
+          <p>Listen to employees, candidates, customers, and stakeholders before shaping a solution.</p>
+        </article>
+        <article class="approach-card">
+          <h3>Align with the goal</h3>
+          <p>Connect priorities, messages, and workflows to the organization’s real needs.</p>
+        </article>
+        <article class="approach-card">
+          <h3>Learn and improve</h3>
+          <p>Review feedback and available performance signals, then refine what comes next.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div>
+          <span class="eyebrow">Let’s connect</span>
+          <h2 id="contact-title">Good work starts with a good conversation.</h2>
+          <p>Open to connecting with HR and marketing professionals, recruiters, and teams looking for a thoughtful, cross-functional perspective.</p>
+          <p class="contact-note">Add your preferred email address or LinkedIn profile link here before publishing.</p>
+        </div>
+        <a class="button" href="mailto:" aria-label="Email Suresh Rajupalem">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </main>
 
+  <footer>
+    <div class="footer-inner shell">
+      <span>© <span id="year"></span> Suresh Rajupalem</span>
+      <span>People-focused HR · Audience-first digital marketing</span>
+    </div>
+  </footer>
+
   <script>
-    const imageUpload = document.getElementById('imageUpload');
-    const preview = document.getElementById('preview');
-    const status = document.getElementById('status');
+    const photoInput = document.getElementById('photo-upload');
+    const profilePhoto = document.getElementById('profile-photo');
+    const photoStatus = document.getElementById('photo-status');
     let previewUrl = null;
 
-    imageUpload.addEventListener('change', (event) => {
+    photoInput.addEventListener('change', (event) => {
       const file = event.target.files && event.target.files[0];
-      status.classList.remove('error');
-
       if (!file) return;
+
       if (!file.type.startsWith('image/')) {
-        status.textContent = 'Please choose a valid image file.';
-        status.classList.add('error');
-        imageUpload.value = '';
+        photoStatus.textContent = 'Please choose a valid image file.';
+        photoInput.value = '';
+        return;
+      }
+      if (file.size > 8 * 1024 * 1024) {
+        photoStatus.textContent = 'Please choose an image smaller than 8 MB.';
+        photoInput.value = '';
         return;
       }
 
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = URL.createObjectURL(file);
-      preview.src = previewUrl;
-      preview.alt = `Preview of ${file.name}`;
-      status.textContent = `${file.name} is previewed. This does not save it to the website.`;
+      profilePhoto.hidden = false;
+      profilePhoto.src = previewUrl;
+      profilePhoto.alt = `Profile photo preview: ${file.name}`;
+      photoStatus.textContent = `${file.name} is previewed on this device. It is not uploaded or saved to the website.`;
     });
 
+    document.getElementById('year').textContent = new Date().getFullYear();
     window.addEventListener('beforeunload', () => {
       if (previewUrl) URL.revokeObjectURL(previewUrl);
     });
